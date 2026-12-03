@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Олимпиада 10 класс — разборы и шпоры</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="M()"></script>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2233;--mut:#6a7388;--ac:#4f46e5;--ac2:#e0e7ff;--ok:#16a34a;--bd:#e3e7f0;--hl:#fff8e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1320;--card:#181d2f;--tx:#e8ebf5;--mut:#98a1ba;--ac:#818cf8;--ac2:#262c4a;--ok:#4ade80;--bd:#2a3150;--hl:#2a2a1a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:22px 16px 10px;max-width:820px;margin:auto}
+h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 16px;max-width:820px;margin:auto;display:flex;gap:8px;overflow-x:auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;white-space:nowrap}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:820px;margin:auto;padding:8px 16px 60px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.chips button{padding:5px 11px;font-size:14px;border-radius:99px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.card.done{border-color:var(--ok)}
+.tag{display:inline-block;font-size:12px;background:var(--ac2);color:var(--ac);border-radius:99px;padding:2px 10px;margin-right:6px}
+.card h3{margin:8px 0}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.box{margin-top:12px;padding:12px;border-radius:10px;background:var(--hl);border-left:4px solid #f59e0b}
+.sol{background:var(--ac2);border-left-color:var(--ac)}
+.ans{margin-top:10px;font-weight:700;color:var(--ok)}
+.st{margin:8px 0}.st b{color:var(--ac)}
+.sheet h3{margin:0 0 6px}.sheet ul{margin:4px 0 0;padding-left:20px}.sheet li{margin:4px 0}
+.hide{display:none}.prog{color:var(--mut);font-size:14px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><h1>🏆 Олимпиада · 10 класс</h1><p>Районный / городской этап (Дарын): разборы, шпоры, тренировка</p></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const P=[
+{id:1,src:"Районная 2025–26, №1",topic:"Неравенства",title:"Двойное неравенство",
+t:String.raw`Даны неотрицательные $a,b$, $a+b=1$. Докажите: $$\frac{a^2+b^2}{2}\le a^3+b^3\le a^2+b^2.$$`,
+h:String.raw`Правая часть: сравни $a^3$ и $a^2$ при $0\le a\le1$. Левая часть: разложи $a^3+b^3$ на множители и используй $a+b=1$.`,
+s:[String.raw`Из $a+b=1$ и $a,b\ge0$ следует $0\le a\le1$, $0\le b\le1$.`,
+String.raw`<b>Правое неравенство.</b> $a^3=a\cdot a^2\le a^2$, так как $a\le1$. Аналогично $b^3\le b^2$. Складываем: $a^3+b^3\le a^2+b^2$. (Равенство при $a,b\in\{0,1\}$.)`,
+String.raw`<b>Левое неравенство.</b> $a^3+b^3=(a+b)(a^2-ab+b^2)=a^2-ab+b^2$.`,
+String.raw`Нужно: $a^2-ab+b^2\ge\frac{a^2+b^2}{2}$. Умножим на 2: $2a^2-2ab+2b^2\ge a^2+b^2$, то есть $a^2-2ab+b^2\ge0$.`,
+String.raw`Это $(a-b)^2\ge0$ — верно всегда. Равенство при $a=b=\frac12$. ∎`],a:"Доказано"},
+{id:2,src:"Районная 2025–26, №2",topic:"Числа",title:"Уравнение в натуральных числах",
+t:String.raw`Найдите все пары натуральных $(a,b)$: $a^2=b(b+5)-2$.`,
+h:String.raw`Раскрой скобки: $a^2=b^2+5b-2$. Умножь на 4 и выдели полный квадрат по $b$. Получится разность квадратов.`,
+s:[String.raw`$a^2=b^2+5b-2$. Умножим на 4: $4a^2=4b^2+20b-8=(2b+5)^2-25-8=(2b+5)^2-33$.`,
+String.raw`Перенесём: $(2b+5)^2-(2a)^2=33$, то есть $(2b+5-2a)(2b+5+2a)=33$.`,
+String.raw`Второй множитель положителен ⇒ первый тоже, и он меньше второго. $33=1\cdot33=3\cdot11$.`,
+String.raw`<b>Случай 1·33:</b> сложим: $4b+10=34\Rightarrow b=6$; вычтем: $4a=32\Rightarrow a=8$. Проверка: $64=6\cdot11-2$ ✓.`,
+String.raw`<b>Случай 3·11:</b> $4b+10=14\Rightarrow b=1$; $4a=8\Rightarrow a=2$. Проверка: $4=1\cdot6-2$ ✓.`],a:String.raw`$(a,b)=(2,1)$ и $(8,6)$`},
+{id:3,src:"Районная 2025–26, №3",topic:"Числа",title:"Пары с заданным НОК",
+t:String.raw`а) Сколько пар натуральных $(m,n)$ с $\text{НОК}[m,n]=15$? б) Сколько пар с $\text{НОК}[m,n]=2025$?`,
+h:String.raw`Разложи число на простые: $15=3\cdot5$, $2025=3^4\cdot5^2$. Для каждого простого считай отдельно, какие степени могут стоять в $m$ и $n$ — НОК берёт максимум.`,
+s:[String.raw`В НОК каждое простое берётся в <b>максимальной</b> степени. Значит $m,n$ — делители числа, и для каждого простого $p$ в разложении числа $N$ с показателем $e$: $\max(x,y)=e$, где $x,y$ — показатели $p$ в $m,n$.`,
+String.raw`Сколько пар $(x,y)$ из $\{0,\dots,e\}$ с $\max=e$? Всего $(e+1)^2$, без $e$ вообще — $e^2$. Итого $(e+1)^2-e^2=2e+1$.`,
+String.raw`Простые независимы ⇒ ответ — произведение $\prod(2e_i+1)$.`,
+String.raw`<b>а)</b> $15=3^1\cdot5^1$: $(2\cdot1+1)(2\cdot1+1)=3\cdot3=9$ упорядоченных пар: $(1,15),(15,1),(3,5),(5,3),(3,15),(15,3),(5,15),(15,5),(15,15)$.`,
+String.raw`<b>б)</b> $2025=3^4\cdot5^2$: $(2\cdot4+1)(2\cdot2+1)=9\cdot5=45$ упорядоченных пар.`,
+String.raw`Если пары считать неупорядоченными: а) $(9+1)/2=5$, б) $(45+1)/2=23$ (пара $m=n$ только одна).`],a:String.raw`а) 9, б) 45 (упорядоченные пары)`},
+{id:4,src:"Районная 2025–26, №4",topic:"Геометрия",title:"Площадь треугольника с чевианами",
+t:String.raw`В $\triangle ABC$ точки $D\in BC$, $E\in CA$, $F\in AB$ и $BD:DC=CE:EA=AF:FB=3:2$. Площадь центрального треугольника, образованного $AD,BE,CF$, равна 100. Найдите $S_{ABC}$.`,
+h:String.raw`Пусть $P=AD\cap BE$. Найди $AP:PD$ по теореме Менелая для $\triangle ADC$ и прямой $BE$. Потом выразь площадь $\triangle ABP$ через $S$.`,
+s:[String.raw`Пусть $S=S_{ABC}$, $P=AD\cap BE$, $Q=BE\cap CF$, $R=CF\cap AD$. Центральный треугольник — $PQR$.`,
+String.raw`<b>Менелай</b> для $\triangle ADC$ и прямой $B$–$P$–$E$: $\frac{AP}{PD}\cdot\frac{DB}{BC}\cdot\frac{CE}{EA}=1$. Здесь $\frac{DB}{BC}=\frac35$, $\frac{CE}{EA}=\frac32$, поэтому $\frac{AP}{PD}=\frac{10}{9}$, т.е. $AP=\frac{10}{19}AD$.`,
+String.raw`$S_{ABD}=\frac35S$ (высота общая, $BD=\frac35BC$). Тогда $S_{ABP}=\frac{10}{19}\cdot\frac35S=\frac{6}{19}S$.`,
+String.raw`Всё циклически симметрично: $S_{BCQ}=S_{CAR}=\frac6{19}S$. Эти три треугольника лежат у сторон $AB,BC,CA$ и не пересекаются, а вместе с $PQR$ покрывают $ABC$.`,
+String.raw`$S=3\cdot\frac{6}{19}S+S_{PQR}\Rightarrow S_{PQR}=\frac{S}{19}$. Значит $S=19\cdot100=1900$.`,
+String.raw`<b>Проверка по теореме Рауса:</b> при отношении $r=\frac32$ доля $=\frac{(r-1)^2}{r^2+r+1}=\frac{1/4}{19/4}=\frac1{19}$ ✓.`],a:"1900"},
+{id:5,src:"Тренировка",topic:"Неравенства",title:"Классика: три переменные",
+t:String.raw`Докажите: $a^2+b^2+c^2\ge ab+bc+ca$ для любых вещественных $a,b,c$.`,
+h:"Умножь на 2 и собери три квадрата разностей.",
+s:[String.raw`$2(a^2+b^2+c^2)-2(ab+bc+ca)=(a-b)^2+(b-c)^2+(c-a)^2\ge0$.`,String.raw`Поделим на 2. Равенство при $a=b=c$. ∎`],a:"Доказано"},
+{id:6,src:"Тренировка",topic:"Числа",title:"Целые решения",
+t:String.raw`Найдите все целые $(x,y)$: $xy=x+y+3$.`,
+h:String.raw`Собери в виде $(x-1)(y-1)=\dots$ (добавь 1 к обеим частям).`,
+s:[String.raw`$xy-x-y+1=4\Rightarrow(x-1)(y-1)=4$.`,String.raw`Пары множителей числа 4 (с учётом знаков): $(1,4),(2,2),(4,1),(-1,-4),(-2,-2),(-4,-1)$.`,String.raw`Прибавляем 1 к каждому: $(2,5),(3,3),(5,2),(0,-3),(-1,-1),(-3,0)$. Проверка, напр. $(0,-3)$: $0=0-3+3$ ✓.`],a:String.raw`$(2,5),(3,3),(5,2),(0,-3),(-1,-1),(-3,0)$`},
+{id:7,src:"Тренировка",topic:"Числа",title:"Делимость на 6",
+t:String.raw`Докажите, что $n^3-n$ делится на 6 при любом целом $n$.`,
+h:"Разложи на множители — получится произведение подряд идущих чисел.",
+s:[String.raw`$n^3-n=(n-1)\,n\,(n+1)$ — три подряд идущих числа.`,String.raw`Среди них есть чётное ⇒ делится на 2; есть кратное 3 ⇒ делится на 3. Так как 2 и 3 взаимно просты, делится на 6. ∎`],a:"Доказано"},
+{id:8,src:"Тренировка",topic:"Геометрия",title:"Треугольник 13-14-15",
+t:String.raw`Найдите площадь, радиусы вписанной и описанной окружностей треугольника со сторонами 13, 14, 15.`,
+h:"Формула Герона, затем $S=pr$ и $S=\\frac{abc}{4R}$.",
+s:[String.raw`$p=21$, $S=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$.`,String.raw`$r=\frac Sp=\frac{84}{21}=4$.`,String.raw`$R=\frac{abc}{4S}=\frac{13\cdot14\cdot15}{336}=\frac{2730}{336}=\frac{65}{8}$.`],a:String.raw`$S=84,\ r=4,\ R=\frac{65}8$`},
+{id:9,src:"Тренировка",topic:"Комбинаторика",title:"Сумма цифр 9",
+t:String.raw`Сколько трёхзначных чисел имеют сумму цифр 9?`,
+h:"Сделай цифру сотен $a'=a-1\\ge0$ и используй «звёзды и столбики».",
+s:[String.raw`$a+b+c=9$, $a\ge1$. Пусть $a'=a-1$: $a'+b+c=8$, все $\ge0$.`,String.raw`Число решений: $C(8+2,2)=C(10,2)=45$. Все цифры $\le8\le9$, ограничений сверху нет.`],a:"45"}
+];
+const S=[
+{n:"Неравенства",l:[String.raw`$(a-b)^2\ge0\Rightarrow a^2+b^2\ge2ab$`,String.raw`Среднее: $\frac{a+b}2\ge\sqrt{ab}$ при $a,b\ge0$`,String.raw`$a^3+b^3=(a+b)(a^2-ab+b^2)$; $a^3-b^3=(a-b)(a^2+ab+b^2)$`,String.raw`Если $0\le a\le1$, то $a^3\le a^2\le a$`,String.raw`$(a+b)^2\le2(a^2+b^2)$; $a^2+b^2+c^2\ge ab+bc+ca$`,String.raw`Коши: $(a^2+b^2)(x^2+y^2)\ge(ax+by)^2$`,"Есть условие $a+b=1$ — подставь $b=1-a$ или домножай на $(a+b)$ для однородности"]},
+{n:"Уравнения в целых числах",l:[String.raw`Разность квадратов: $x^2-y^2=(x-y)(x+y)$ — разбери делители правой части`,String.raw`Полный квадрат: умножь на 4 (или на коэффициент) и выдели $(2b+5)^2$`,String.raw`$xy+ax+by=(x+b)(y+a)-ab$ — метод Симона`,String.raw`Остатки: квадрат даёт $0,1$ по mod 3 и 4; $0,1,4$ по mod 5 и 8`,String.raw`Кубы по mod 9: $0,1,8$`,"Чётность и оценка: ограничь переменную и переберите малые значения","Не забудь: знаки множителей и проверка ответа подстановкой"]},
+{n:"НОД, НОК, делители",l:[String.raw`$\text{НОД}(m,n)\cdot\text{НОК}(m,n)=mn$`,String.raw`$N=p_1^{e_1}\cdots p_k^{e_k}$: число делителей $\prod(e_i+1)$`,String.raw`Упорядоченных пар с $\text{НОК}=N$: $\prod(2e_i+1)$; с $\text{НОД}=N$ тоже, но для $\text{НОК}$ и $\text{НОД}$ одновременно — $2^k$`,String.raw`Неупорядоченных пар: $(\text{упорядоченные}+1)/2$`,String.raw`Сумма делителей: $\prod\frac{p^{e+1}-1}{p-1}$`,String.raw`$\text{НОД}(a,b)=\text{НОД}(a,b-a)$ (алгоритм Евклида)`]},
+{n:"Планиметрия: площади",l:["Общая высота ⇒ площади относятся как основания",String.raw`Общий угол: $\frac{S_1}{S_2}=\frac{ab}{cd}$ (произведения прилежащих сторон)`,String.raw`Менелай (прямая): $\frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=1$`,String.raw`Чева (три чевианы в одной точке): то же произведение $=1$`,String.raw`Рауc: чевианы делят стороны в отношении $r{:}1$ ⇒ центральный треугольник $=\frac{(r-1)^2}{r^2+r+1}S$`,String.raw`Герон: $S=\sqrt{p(p-a)(p-b)(p-c)}$; $S=pr=\frac{abc}{4R}=\frac12ab\sin C$`,"Медианы делятся 2:1; площадь делится медианами на 6 равных частей",String.raw`Биссектриса: $\frac{AB}{AC}=\frac{BD}{DC}$`]},
+{n:"Делимость и остатки",l:["$n(n+1)$ чётно; $(n-1)n(n+1)$ делится на 6","Признаки: на 3 и 9 — сумма цифр; на 4 — последние 2 цифры; на 11 — знакопеременная сумма",String.raw`$a\equiv b\pmod m\Rightarrow a^k\equiv b^k$`,String.raw`$a^n-b^n$ делится на $a-b$; $a^n+b^n$ ($n$ нечётно) — на $a+b$`,"Последняя цифра степени — цикл длины 4 (или 1, 2)"]},
+{n:"Комбинаторика",l:[String.raw`$C_n^k=\frac{n!}{k!(n-k)!}$; размещения $A_n^k=\frac{n!}{(n-k)!}$`,String.raw`Звёзды и столбики: $x_1+\dots+x_k=n$, $x_i\ge0$ ⇒ $C(n+k-1,k-1)$`,"Включений-исключений: $|A\\cup B|=|A|+|B|-|A\\cap B|","Принцип Дирихле: $n+1$ кролик в $n$ клетках ⇒ в какой-то $\\ge2$","Считай «от противного»: всего − плохие"]}
+];
+const tips=[String.raw`<b>1.</b> Прочитай все задачи, начни с самой понятной (обычно №1 и №2 решаются за 10–15 минут).`,String.raw`<b>2.</b> Для неравенств сначала проверь равенство (какие значения дают «=») — это подсказывает метод.`,String.raw`<b>3.</b> В задачах «найдите все» обязательно: вывод + проверка + доказательство, что других нет.`,String.raw`<b>4.</b> Подсчёт пар: уточни, упорядоченные или нет. Если не сказано — $(m,n)$ и $(n,m)$ разные.`,String.raw`<b>5.</b> Пиши решение по шагам, каждое утверждение — с обоснованием. Частичные баллы дают за верные идеи.`,String.raw`<b>6.</b> В геометрии делай чертёж аккуратно и обозначай известные отношения.`,String.raw`<b>7.</b> Как тренироваться: реши сам → только потом смотри «Подсказку» → потом «Разбор». Отмечай «Решил» после самостоятельного решения.`,String.raw`<b>8.</b> Больше задач: matol.kz (раздел олимпиад Казахстана) — разбирай прошлые районные и городские этапы.`];
+let tab="p",flt="Все",st={};
+try{st=JSON.parse(localStorage.getItem("olymp")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("olymp",JSON.stringify(st))}catch(e){}}
+function M(){if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}
+function nav(){const n=document.getElementById("nav");n.innerHTML=[["p","📝 Задачи"],["s","📌 Шпоры"],["t","💡 Советы"]].map(x=>`<button class="${tab==x[0]?"on":""}" onclick="tab='${x[0]}';draw()">${x[1]}</button>`).join("")}
+function draw(){nav();const a=document.getElementById("app");let h="";
+if(tab=="p"){const tp=["Все",...new Set(P.map(p=>p.topic))];const done=P.filter(p=>st[p.id]&&st[p.id].d).length;
+h+=`<div class="prog">Решено: ${done} из ${P.length}</div><div class="chips">`+tp.map(t=>`<button class="${flt==t?"on":""}" onclick="flt='${t}';draw()">${t}</button>`).join("")+`</div>`;
+P.filter(p=>flt=="Все"||p.topic==flt).forEach(p=>{const s=st[p.id]||{};
+h+=`<div class="card ${s.d?"done":""}"><span class="tag">${p.src}</span><span class="tag">${p.topic}</span><h3>№${p.id}. ${p.title}</h3><div>${p.t}</div>
+<div class="row"><button onclick="tg(${p.id},'h')">💡 Подсказка</button><button onclick="tg(${p.id},'s')">📖 Разбор</button><button onclick="tg(${p.id},'d')">${s.d?"✅ Решил":"☐ Решил"}</button></div>
+${s.h?`<div class="box">${p.h}</div>`:""}
+${s.s?`<div class="box sol">${p.s.map((x,i)=>`<div class="st"><b>Шаг ${i+1}.</b> ${x}</div>`).join("")}<div class="ans">Ответ: ${p.a}</div></div>`:""}</div>`})}
+else if(tab=="s"){h=S.map(x=>`<div class="card sheet"><h3>${x.n}</h3><ul>${x.l.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}
+else h=`<div class="card">${tips.map(x=>`<p>${x}</p>`).join("")}</div>`;
+a.innerHTML=h;M()}
+function tg(id,k){st[id]=st[id]||{};st[id][k]=!st[id][k];save();draw()}
+draw();
+</script>
+</body>
+</html>

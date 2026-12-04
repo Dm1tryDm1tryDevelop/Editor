@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вагури Каоруко</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf3e6; --paper:#fffdfa; --peach:#f4c3a6; --peach-deep:#e7a583;
+  --ink:#5a4036; --muted:#a58a7b;
+  --sans:"Nunito","Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);color:var(--ink);overflow:hidden;
+  background:linear-gradient(180deg,var(--cream) 0%,#fff 62%,#fff 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--peach-deep);outline-offset:3px;border-radius:12px}
+
+h1{font-weight:800;font-size:clamp(20px,5vw,30px);letter-spacing:.01em;margin-bottom:4px;text-align:center}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px;text-align:center}
+
+/* сцена */
+.stage{position:relative;width:100%;max-width:960px;height:min(62vh,460px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c{
+  position:absolute;left:50%;top:50%;
+  height:84%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--paper);
+  box-shadow:0 10px 24px rgba(120,70,40,.22),0 2px 4px rgba(120,70,40,.15);
+  will-change:transform,opacity,filter;cursor:pointer;
+}
+.c img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.c.ph{display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-weight:700;
+  background:linear-gradient(160deg,#fde4d3,#f9d3dc 55%,#e3dcf6)}
+.c.ph span{display:block;font-size:42px;line-height:1;color:var(--peach-deep);margin-bottom:6px}
+
+/* стрелки по краям */
+.arrow{position:absolute;top:0;bottom:0;width:18%;z-index:200;display:flex;align-items:center;padding:0 14px}
+.arrow.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,rgba(255,253,250,.9),rgba(255,253,250,0))}
+.arrow.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,rgba(255,253,250,.9),rgba(255,253,250,0))}
+.arrow svg{width:clamp(34px,8vw,60px);height:auto;fill:#fff;filter:drop-shadow(0 2px 6px rgba(120,70,40,.35))}
+.arrow[disabled]{opacity:.25;cursor:default}
+
+/* ползунок */
+.slider{width:min(86vw,540px);margin-top:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:34px;border-radius:20px;background:#fdf0e3;border:4px solid var(--peach);box-shadow:0 2px 4px rgba(120,70,40,.18)}
+input[type=range]::-moz-range-track{height:26px;border-radius:20px;background:#fdf0e3;border:4px solid var(--peach);box-shadow:0 2px 4px rgba(120,70,40,.18)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:#fff;margin-top:-7px;border:0;box-shadow:0 2px 6px rgba(120,70,40,.4)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 6px rgba(120,70,40,.4)}
+
+/* кнопки */
+.tools{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.btn{background:var(--peach);color:#fff;font-weight:800;padding:11px 22px;border-radius:999px;box-shadow:0 3px 0 var(--peach-deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--peach-deep)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--peach) inset}
+.count{margin-top:10px;font-size:13px;color:var(--muted);font-weight:700}
+body.drop::after{content:"Отпусти, чтобы добавить";position:fixed;inset:12px;border:3px dashed var(--peach-deep);border-radius:24px;
+  display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--peach-deep);background:rgba(255,253,250,.8);z-index:400}
+
+/* просмотр */
+.view{position:fixed;inset:0;z-index:300;background:rgba(40,25,20,.92);display:none;align-items:center;justify-content:center;padding:60px 12px}
+.view.on{display:flex}
+.view img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.view button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:22px}
+.view .x{right:12px}.view .rm{right:68px}
+@media (prefers-reduced-motion: reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+
+<h1>Вагури Каоруко</h1>
+<p class="sub">Листай карточки или тяни ползунок</p>
+
+<div class="stage" id="stage" aria-roledescription="карусель" aria-label="Галерея Вагури Каоруко">
+  <button class="arrow l" id="prev" aria-label="Назад" type="button"><svg viewBox="0 0 64 40"><path d="M24 2 2 20l22 18v-12h38V14H24z"/></svg></button>
+  <button class="arrow r" id="next" aria-label="Вперёд" type="button"><svg viewBox="0 0 64 40"><path d="M40 2l22 18-22 18V26H2V14h38z"/></svg></button>
+</div>
+
+<div class="slider"><input type="range" id="range" min="0" max="0" step="0.001" value="0" aria-label="Положение в галерее"></div>
+
+<div class="tools">
+  <button class="btn" id="add" type="button">Добавить картинки</button>
+</div>
+<p class="count" id="count"></p>
+<input id="file" type="file" accept="image/*" multiple hidden>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="Просмотр">
+  <button class="rm" id="vrm" aria-label="Удалить" type="button">🗑</button>
+  <button class="x" id="vx" aria-label="Закрыть" type="button">✕</button>
+  <img id="vimg" alt="Вагури Каоруко">
+</div>
+
+<script>
+/* ===== Свои файлы: положи картинки в папку images рядом с index.html и впиши имена сюда ===== */
+const FILES = [
+  // "images/waguri1.jpg",
+  // "images/waguri2.jpg",
+];
+/* ========================================================================================== */
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), range = $('#range'), view = $('#view'), vimg = $('#vimg');
+let items = [], cards = [], pos = 0, target = 0, running = false, db = null;
+let userTouched = false, autoTimer = null;
+
+/* ---------- хранилище (IndexedDB) ---------- */
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('waguri-carousel',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('imgs',{keyPath:'id',autoIncrement:true});
+  r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}});}
+function dbAll(){return new Promise(res=>{if(!db)return res([]);try{const q=db.transaction('imgs').objectStore('imgs').getAll();
+  q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);}catch(e){res([]);}});}
+function dbAdd(blob){return new Promise(res=>{if(!db)return res(null);try{const q=db.transaction('imgs','readwrite').objectStore('imgs').add({blob});
+  q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);}catch(e){res(null);}});}
+function dbDel(id){try{if(db&&id!=null)db.transaction('imgs','readwrite').objectStore('imgs').delete(id);}catch(e){}}
+
+async function load(){
+  db = await openDB();
+  const saved = await dbAll();
+  items = FILES.map(f=>({src:f,user:false}));
+  saved.forEach(r=>items.push({src:URL.createObjectURL(r.blob),user:true,id:r.id}));
+  build();
+  startAuto();
+}
+
+/* ---------- карточки ---------- */
+function build(){
+  cards.forEach(c=>c.remove());
+  cards = [];
+  const list = items.length ? items : Array.from({length:5},()=>({ph:true}));
+  list.forEach((it,i)=>{
+    const c = document.createElement('div');
+    c.className = 'c' + (it.ph ? ' ph' : '');
+    if (it.ph) c.innerHTML = '<div><span>+</span>Добавь картинки</div>';
+    else { const im = new Image(); im.alt = 'Вагури Каоруко'; im.src = it.src; c.appendChild(im); }
+    c._i = i;
+    stage.insertBefore(c, $('#prev'));
+    cards.push(c);
+  });
+  const n = cards.length;
+  range.max = Math.max(0, n - 1);
+  target = pos = Math.min(Math.max(0, Math.round(pos)), n - 1);
+  $('#count').textContent = items.length ? items.length + ' шт.' : '';
+  layout();
+}
+
+function layout(){
+  const n = cards.length; if (!n) return;
+  const w = cards[0].offsetWidth || 220;
+  const step = w * 0.64;
+  cards.forEach((c,i)=>{
+    const d = i - pos, a = Math.abs(d);
+    const scale = a < 1 ? 1 - a*0.12 : Math.max(.55, .88 - (a-1)*0.12);
+    const x = Math.sign(d) * (a <= 1 ? a*step : step + (a-1)*step*0.62);
+    const op = a <= 1 ? 1 - a*0.3 : Math.max(0, .7 - (a-1)*0.5);
+    c.style.transform = `translate(-50%,-50%) translateX(${x}px) scale(${scale})`;
+    c.style.opacity = op;
+    c.style.filter = a > .5 ? `blur(${Math.min(3,(a-.5)*1.6)}px)` : 'none';
+    c.style.zIndex = 100 - Math.round(a*10);
+    c.style.pointerEvents = op < .05 ? 'none' : 'auto';
+  });
+  $('#prev').disabled = pos < .05;
+  $('#next').disabled = pos > n - 1.05;
+}
+
+function go(t){ target = Math.min(Math.max(0, t), cards.length - 1); run(); }
+function run(){ if (running) return; running = true; requestAnimationFrame(tick); }
+function tick(){
+  const diff = target - pos;
+  if (Math.abs(diff) < .002) { pos = target; running = false; }
+  else pos += diff * .16;
+  layout();
+  if (document.activeElement !== range || !dragSlider) range.value = pos;
+  if (running) requestAnimationFrame(tick);
+}
+
+/* ---------- управление ---------- */
+function touch(){ userTouched = true; clearInterval(autoTimer); }
+$('#prev').onclick = () => { touch(); go(Math.round(target) - 1); };
+$('#next').onclick = () => { touch(); go(Math.round(target) + 1); };
+
+let dragSlider = false;
+range.addEventListener('pointerdown', () => { touch(); dragSlider = true; });
+range.addEventListener('input', () => { touch(); target = pos = parseFloat(range.value); layout(); });
+['change','pointerup'].forEach(t => range.addEventListener(t, () => { dragSlider = false; go(Math.round(pos)); }));
+
+document.addEventListener('keydown', e => {
+  if (view.classList.contains('on')) { if (e.key === 'Escape') closeView(); return; }
+  if (e.key === 'ArrowLeft') { touch(); go(Math.round(target) - 1); }
+  if (e.key === 'ArrowRight') { touch(); go(Math.round(target) + 1); }
+});
+
+/* перетаскивание карточек пальцем / мышью */
+let dx0 = null, startPos = 0, moved = 0, downCard = null;
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.arrow')) return;
+  touch(); dx0 = e.clientX; startPos = pos; moved = 0; downCard = e.target.closest('.c');
+});
+window.addEventListener('pointermove', e => {
+  if (dx0 == null) return;
+  const dx = e.clientX - dx0; moved = Math.max(moved, Math.abs(dx));
+  const step = (cards[0]?.offsetWidth || 220) * .64;
+  target = pos = Math.min(Math.max(0, startPos - dx / step), cards.length - 1);
+  layout(); range.value = pos;
+});
+window.addEventListener('pointerup', () => {
+  if (dx0 == null) return;
+  dx0 = null;
+  if (moved < 6 && downCard) {
+    const i = downCard._i;
+    if (Math.round(pos) === i) activate(i); else go(i);
+  } else go(Math.round(pos));
+  downCard = null;
+});
+
+function activate(i){
+  if (!items.length) { $('#file').click(); return; }
+  vimg.src = items[i].src; view.dataset.i = i;
+  $('#vrm').style.display = items[i].user ? '' : 'none';
+  view.classList.add('on');
+}
+function closeView(){ view.classList.remove('on'); }
+$('#vx').onclick = closeView;
+view.addEventListener('click', e => { if (e.target === view) closeView(); });
+$('#vrm').onclick = () => {
+  const i = +view.dataset.i, it = items[i];
+  if (!it || !it.user || !confirm('Удалить эту картинку?')) return;
+  dbDel(it.id); items.splice(i, 1); closeView(); build();
+};
+
+/* ---------- добавление ---------- */
+$('#add').onclick = () => $('#file').click();
+$('#file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+async function addFiles(files){
+  const imgs = [...files].filter(f => f.type.startsWith('image/'));
+  if (!imgs.length) return;
+  for (const f of imgs) {
+    const id = await dbAdd(f);
+    items.push({ src: URL.createObjectURL(f), user: true, id });
+  }
+  touch(); build(); go(items.length - 1);
+}
+['dragover','dragenter'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); document.body.classList.add('drop'); }));
+['dragleave','drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); document.body.classList.remove('drop'); }));
+document.addEventListener('drop', e => { if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+
+/* мягкое автолистание, пока человек ничего не трогал */
+function startAuto(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  autoTimer = setInterval(() => {
+    if (userTouched || items.length < 2) return;
+    go(Math.round(target) >= cards.length - 1 ? 0 : Math.round(target) + 1);
+  }, 3200);
+}
+
+addEventListener('resize', layout);
+load();
+</script>
+</body>
+</html>

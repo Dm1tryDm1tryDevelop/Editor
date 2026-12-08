@@ -1,5 +1,5 @@
 /* Сервис-воркер: сайт работает без интернета. Всё из своей папки сохраняется при первом открытии. */
-const CACHE = 'waguri-v3';
+const CACHE = 'waguri-v4';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
